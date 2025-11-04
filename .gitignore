@@ -1,0 +1,46 @@
+# ===== Python build and cache =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.log
+
+# ===== Virtual environment =====
+venv/
+env/
+.venv/
+
+# ===== Environment variables =====
+.env
+
+# ===== System / IDE files =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ===== Compiled outputs =====
+*.so
+*.out
+*.exe
+
+# ===== CI/CD & coverage reports =====
+.coverage
+.pytest_cache/
+htmlcov/
+reports/
+
+# ===== Temporary data =====
+*.tmp
+*.bak
+*.old
+*.orig
+
+# ===== JSON storage =====
+data/*.json
+
+# ===== Certificates =====
+certs/*.crt
+certs/*.key
