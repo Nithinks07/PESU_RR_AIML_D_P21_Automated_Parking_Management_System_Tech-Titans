@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify
 
+
 entry_bp = Blueprint("entry", __name__)
 
 @entry_bp.route("/", methods=["GET"])

@@ -1,8 +1,9 @@
 import os
 import sys
+from run import create_app
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from run import create_app
+
 
 def test_route_health():
     app = create_app()
