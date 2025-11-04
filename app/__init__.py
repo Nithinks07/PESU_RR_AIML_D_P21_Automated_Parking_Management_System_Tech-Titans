@@ -1,7 +1,6 @@
 from flask import Flask
-from config import init_app
 
-def create_app():
+def init_app():
+    """Factory pattern placeholder for app setup (future use)."""
     app = Flask(__name__)
-    init_app(app)
     return app
