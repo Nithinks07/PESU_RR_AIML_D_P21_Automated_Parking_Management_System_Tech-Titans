@@ -1,12 +1,45 @@
-from app import create_app
-from config import get_tls_context
+from flask import Flask, jsonify
+from config import Config, init_app, get_tls_context
 
-app = create_app()
+
+def create_app():
+    """Initialize and configure the Flask app."""
+    app = Flask(__name__)
+
+    # Apply configuration settings
+    init_app(app)
+
+    # --- Import routes ---
+    from app.routes.auth import auth_bp
+    from app.routes.entry import entry_bp
+    from app.routes.exit import exit_bp
+    from app.routes.dashboard import dashboard_bp
+
+    # Register blueprints
+    app.register_blueprint(auth_bp, url_prefix="/auth")
+    app.register_blueprint(entry_bp, url_prefix="/entry")
+    app.register_blueprint(exit_bp, url_prefix="/exit")
+    app.register_blueprint(dashboard_bp, url_prefix="/dashboard")
+
+    @app.route("/")
+    def index():
+        return jsonify({
+            "status": "ok",
+            "app": Config.APP_NAME,
+            "message": "🚗 Smart Parking Management System running successfully!"
+        })
+
+    return app
+
 
 if __name__ == "__main__":
-    ssl_context = get_tls_context()
-    if ssl_context:
+    app = create_app()
+    tls_context = get_tls_context()
+
+    # If TLS is configured and available, start HTTPS
+    if tls_context:
         print("🔒 Running with HTTPS enabled...")
-        app.run(ssl_context=ssl_context)
+        app.run(host="0.0.0.0", port=5000, ssl_context=tls_context, debug=(Config.FLASK_ENV == "development"))
     else:
-        app.run(debug=True)
+        print("🌐 Running in HTTP mode...")
+        app.run(host="0.0.0.0", port=5000, debug=(Config.FLASK_ENV == "development"))

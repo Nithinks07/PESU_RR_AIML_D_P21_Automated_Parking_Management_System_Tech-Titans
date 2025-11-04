@@ -1,11 +1,11 @@
-Flask==3.0.2
-Werkzeug==3.0.1
-Jinja2==3.1.4
-itsdangerous==2.2.0
+Flask
+Werkzeug
+Jinja2
+itsdangerous
 
-pytest==8.3.1
-flake8==7.1.1
-python-dotenv==1.0.1
+pytest
+flake8
+python-dotenv
 
-reportlab==4.1.0       # For PDF receipts
-qrcode==7.4.2          # For QR code generation
+reportlab      # For PDF receipts
+qrcode          # For QR code generation
