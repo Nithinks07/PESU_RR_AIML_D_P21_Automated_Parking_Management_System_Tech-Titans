@@ -4,7 +4,7 @@ from config import Config, init_app, get_tls_context
 
 def create_app():
     """Initialize and configure the Flask app."""
-    app = Flask(__name__)
+    app = Flask(__name__, template_folder='app/templates', static_folder='app/static')
 
     # Apply configuration settings
     init_app(app)
