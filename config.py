@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 # Load environment variables from .env
 load_dotenv()
 
+
 class Config:
     """Base configuration class for the Flask app."""
 
@@ -30,6 +31,7 @@ class Config:
     # ===== Admin Credentials =====
     ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
     ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin123")
+
 
 def init_app(app):
     """
