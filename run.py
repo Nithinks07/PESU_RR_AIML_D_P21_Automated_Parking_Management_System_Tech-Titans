@@ -1,13 +1,14 @@
-import sys
+# run.py
 import os
+import sys
 from flask import Flask, jsonify
 from config import Config, init_app, get_tls_context
 
+# ensure project path is resolvable
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 
 
-from flask import Flask, jsonify
-from config import Config, init_app, get_tls_context
+
 
 
 def create_app():

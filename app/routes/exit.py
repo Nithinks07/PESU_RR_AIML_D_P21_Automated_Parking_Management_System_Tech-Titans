@@ -3,6 +3,7 @@ import os
 import sys
 from datetime import datetime
 
+# ensure project root is in sys.path BEFORE other imports
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
 
 from flask import Blueprint, request, render_template, send_file
@@ -10,8 +11,8 @@ from modules.payment.calculator import calculate_fee
 from modules.payment.receipt import generate_receipt
 from app.utils import load_data, save_data
 
-
 exit_bp = Blueprint("exit", __name__)
+
 
 
 @exit_bp.route("/", methods=["GET", "POST"])
