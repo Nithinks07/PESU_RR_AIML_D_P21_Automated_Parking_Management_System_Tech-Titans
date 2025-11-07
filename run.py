@@ -4,12 +4,8 @@ import sys
 from flask import Flask, jsonify
 from config import Config, init_app, get_tls_context
 
-# ensure project path is resolvable
+# Ensure project imports work
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
-
-
-
-
 
 def create_app():
     """Initialize and configure the Flask app."""
