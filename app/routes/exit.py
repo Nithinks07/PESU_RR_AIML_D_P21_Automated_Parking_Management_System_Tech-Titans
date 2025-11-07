@@ -1,12 +1,8 @@
 # app/routes/exit.py
-import os
-import sys
 from datetime import datetime
-
-# Ensure project root is resolvable before other imports
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
-
 from flask import Blueprint, request, render_template, send_file
+import os
+
 from modules.payment.calculator import calculate_fee
 from modules.payment.receipt import generate_receipt
 from app.utils import load_data, save_data
@@ -28,7 +24,7 @@ def vehicle_exit():
             None,
         )
 
-        if not record:
+        if record is None:
             return "❌ Vehicle not currently parked or not found", 400
 
         exit_time = datetime.now().isoformat()

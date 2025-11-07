@@ -7,6 +7,7 @@ from config import Config, init_app, get_tls_context
 # Ensure project imports work
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 
+
 def create_app():
     """Initialize and configure the Flask app."""
     app = Flask(__name__, template_folder='app/templates', static_folder='app/static')
