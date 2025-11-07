@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-Image">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        
+        /* --- This is your Alert Banner Style (PLM-9) --- */
+        .alert-banner {
+            background-color: #f8d7da; /* Red background */
+            color: #721c24;      /* Dark red text */
+            padding: 15px;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .occupancy-view {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+
+    {% if error_message %}
+        <div class="alert-banner" id="error-alert">
+            <strong>SYSTEM ALERT:</strong> {{ error_message }}
+        </div>
+    {% endif %}
+
+    <div class="occupancy-view" id="occupancy-view">
+        <h2>Parking Occupancy</h2>
+        <p><strong>Occupied Slots:</strong> {{ data.occupied_slots }}</p>
+        <p><strong>Free Slots:</strong> {{ data.free_slots }}</p>
+        <p><strong>Total Slots:</strong> {{ data.total_slots }}</p>
+    </div>
+
+    </body>
+</html>
