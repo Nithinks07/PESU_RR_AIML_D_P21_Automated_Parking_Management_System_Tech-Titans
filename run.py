@@ -1,3 +1,6 @@
+import sys, os
+sys.path.append(os.path.abspath(os.path.dirname(__file__)))
+
 from flask import Flask, jsonify
 from config import Config, init_app, get_tls_context
 
