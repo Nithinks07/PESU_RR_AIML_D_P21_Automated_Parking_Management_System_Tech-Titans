@@ -1,5 +1,5 @@
-# modules/payment/receipt.py
 from reportlab.pdfgen import canvas
+
 
 def generate_receipt(receipt_path, plate_number, hours, amount):
     c = canvas.Canvas(receipt_path)
@@ -10,4 +10,3 @@ def generate_receipt(receipt_path, plate_number, hours, amount):
     c.drawString(50, 680, f"Total Amount Paid: ₹{amount}")
     c.drawString(50, 650, "Thank you for using Smart Parking!")
     c.save()
-    return receipt_path
