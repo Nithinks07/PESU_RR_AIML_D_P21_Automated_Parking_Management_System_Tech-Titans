@@ -1,5 +1,12 @@
+# run.py
+import os
+import sys
 from flask import Flask, jsonify
 from config import Config, init_app, get_tls_context
+from app.routes.validate import validate_bp
+
+# Ensure project imports work
+sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 
 
 def create_app():
@@ -14,6 +21,7 @@ def create_app():
     from app.routes.entry import entry_bp
     from app.routes.exit import exit_bp
     from app.routes.dashboard import dashboard_bp
+    from app.routes.maintenance import maintenance_bp
 
     # ✅ NEW Sprint-2 module
     from app.routes.payment import payment_bp
@@ -23,6 +31,8 @@ def create_app():
     app.register_blueprint(entry_bp, url_prefix="/entry")
     app.register_blueprint(exit_bp, url_prefix="/exit")
     app.register_blueprint(dashboard_bp, url_prefix="/dashboard")
+    app.register_blueprint(validate_bp, url_prefix="/")
+    app.register_blueprint(maintenance_bp, url_prefix="/")
 
     # ✅ Register Sprint-2 payment blueprint
     app.register_blueprint(payment_bp, url_prefix="/payment")
