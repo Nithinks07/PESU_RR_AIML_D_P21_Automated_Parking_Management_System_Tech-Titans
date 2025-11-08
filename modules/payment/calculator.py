@@ -2,7 +2,6 @@
 from datetime import datetime
 
 
-
 def calculate_fee(entry_time, exit_time):
     entry = datetime.fromisoformat(entry_time)
     exit = datetime.fromisoformat(exit_time)
