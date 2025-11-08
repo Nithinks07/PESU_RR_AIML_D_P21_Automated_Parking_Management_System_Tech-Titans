@@ -5,14 +5,17 @@ from datetime import datetime
 DEFAULT_CUSTOMER_ID = 9999
 DATA_FILE = "data/parking_records.json"
 
+
 def detect_unknown_vehicle(plate_number: str) -> bool:
     """Detect if a vehicle is 'walk-in' (not in system)."""
     known_plates = load_known_plates()
     return plate_number not in known_plates
 
+
 def load_known_plates():
     """Simulate a known plates list (in real system, from DB)."""
     return ["KA01AB1234", "KA02XY9876"]
+
 
 def register_walkin_vehicle(plate_number: str):
     """Register an unknown (walk-in) vehicle under default customer."""

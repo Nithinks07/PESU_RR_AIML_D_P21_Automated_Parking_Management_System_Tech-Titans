@@ -3,11 +3,13 @@ import json
 from datetime import datetime, timedelta
 from modules.payment.exit_handler import calculate_fee, process_vehicle_exit
 
+
 def test_calculate_fee_one_hour():
     entry = datetime.now() - timedelta(hours=1)
     exit_ = datetime.now()
     fee = calculate_fee(entry.isoformat(), exit_.isoformat())
     assert fee >= 50
+
 
 def test_process_vehicle_exit(tmp_path):
     os.chdir(tmp_path)
