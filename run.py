@@ -3,6 +3,7 @@ import os
 import sys
 from flask import Flask, jsonify
 from config import Config, init_app, get_tls_context
+from app.routes.validate import validate_bp
 
 # Ensure project imports work
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
@@ -26,6 +27,7 @@ def create_app():
     app.register_blueprint(entry_bp, url_prefix="/entry")
     app.register_blueprint(exit_bp, url_prefix="/exit")
     app.register_blueprint(dashboard_bp, url_prefix="/dashboard")
+    app.register_blueprint(validate_bp, url_prefix="/")
 
     @app.route("/")
     def index():

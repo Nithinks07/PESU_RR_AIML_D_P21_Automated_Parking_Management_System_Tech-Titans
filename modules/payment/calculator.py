@@ -2,7 +2,6 @@ from datetime import datetime
 
 RATE_PER_HOUR = 20
 
-
 def calculate_fee(entry_time_str, exit_time_str):
     entry_time = datetime.fromisoformat(entry_time_str)
     exit_time = datetime.fromisoformat(exit_time_str)
