@@ -15,11 +15,17 @@ def create_app():
     from app.routes.exit import exit_bp
     from app.routes.dashboard import dashboard_bp
 
+    # ✅ NEW Sprint-2 module
+    from app.routes.payment import payment_bp
+
     # Register blueprints
     app.register_blueprint(auth_bp, url_prefix="/auth")
     app.register_blueprint(entry_bp, url_prefix="/entry")
     app.register_blueprint(exit_bp, url_prefix="/exit")
     app.register_blueprint(dashboard_bp, url_prefix="/dashboard")
+
+    # ✅ Register Sprint-2 payment blueprint
+    app.register_blueprint(payment_bp, url_prefix="/payment")
 
     @app.route("/")
     def index():
@@ -42,4 +48,4 @@ if __name__ == "__main__":
         app.run(host="0.0.0.0", port=5000, ssl_context=tls_context, debug=(Config.FLASK_ENV == "development"))
     else:
         print("🌐 Running in HTTP mode...")
-        app.run(host="0.0.0.0", port=5000, debug=(Config.FLASK_ENV == "development"))
+        app.run(host="0.0.0.0", debug=(Config.FLASK_ENV == "development"))
