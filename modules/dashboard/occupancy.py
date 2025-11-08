@@ -1,4 +1,4 @@
-# modules/dashboard/occupancy.py
+
 from app.utils import load_data
 
 TOTAL_SLOTS = 20
