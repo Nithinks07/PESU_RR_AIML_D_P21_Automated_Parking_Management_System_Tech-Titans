@@ -2,6 +2,7 @@
 Payment Gateway - Handles card, cash, and QR payments.
 """
 
+
 def process_card_payment(card_number: str, amount: float) -> dict:
     """Mock card payment processing."""
     if len(card_number) == 16 and card_number.isdigit():

@@ -1,9 +1,9 @@
 from modules.payment.exit_handler import process_vehicle_exit
-from modules.payment.gateway import PaymentGateway
 import json
 import os
 
 DATA_FILE = "data/parking_records.json"
+
 
 def setup_test_record():
     os.makedirs("data", exist_ok=True)
@@ -16,20 +16,24 @@ def setup_test_record():
     with open(DATA_FILE, "w") as f:
         json.dump(record, f)
 
+
 def test_exit_with_cash():
     setup_test_record()
     result = process_vehicle_exit("KA01AB1234", "cash")
     assert result["status"] == "success"
+
 
 def test_exit_with_card():
     setup_test_record()
     result = process_vehicle_exit("KA01AB1234", "card")
     assert result["status"] == "success"
 
+
 def test_exit_with_qr():
     setup_test_record()
     result = process_vehicle_exit("KA01AB1234", "qr")
     assert result["status"] == "success"
+
 
 def test_invalid_method():
     setup_test_record()

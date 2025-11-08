@@ -5,7 +5,9 @@ from modules.payment.gateway import (
     process_qr_payment
 )
 
+
 payment_bp = Blueprint("payment", __name__)
+
 
 @payment_bp.route("/pay", methods=["GET"])
 def payment_page():
