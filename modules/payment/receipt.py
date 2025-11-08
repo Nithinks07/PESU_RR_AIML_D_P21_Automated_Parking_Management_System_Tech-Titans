@@ -1,6 +1,8 @@
 import qrcode
 from reportlab.pdfgen import canvas
 
+
+
 def generate_receipt(receipt_path, plate_number, hours, amount):
     # Generate QR code content
     qr_data = f"{plate_number}|{hours}|{amount}"
