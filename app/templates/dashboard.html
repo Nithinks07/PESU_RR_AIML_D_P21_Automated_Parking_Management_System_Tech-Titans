@@ -7,6 +7,13 @@
     <p><strong>Free Slots:</strong> {{ free }}</p>
 </div>
 
+<!-- ✅ Add Maintenance Button -->
+<div style="margin-top: 20px;">
+    <a href="/maintenance" class="btn btn-secondary" style="padding: 8px 14px; text-decoration:none; background:#6c757d; color:white; border-radius:6px;">
+        🛠 Maintenance Logs
+    </a>
+</div>
+
 <script>
 setInterval(() => {
     fetch("/dashboard/data")

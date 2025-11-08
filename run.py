@@ -21,6 +21,7 @@ def create_app():
     from app.routes.entry import entry_bp
     from app.routes.exit import exit_bp
     from app.routes.dashboard import dashboard_bp
+    from app.routes.maintenance import maintenance_bp
 
     # Register blueprints
     app.register_blueprint(auth_bp, url_prefix="/auth")
@@ -28,6 +29,7 @@ def create_app():
     app.register_blueprint(exit_bp, url_prefix="/exit")
     app.register_blueprint(dashboard_bp, url_prefix="/dashboard")
     app.register_blueprint(validate_bp, url_prefix="/")
+    app.register_blueprint(maintenance_bp, url_prefix="/")
 
     @app.route("/")
     def index():
